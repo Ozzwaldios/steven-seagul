@@ -28,19 +28,20 @@ const app = express()
 const httpServer = createServer(app)
 const wss = new WebSocketServer({ server: httpServer, path: '/ws' })
 
-app.get('/health', (_req, res) => res.json({ ok: true, players: humans.size }))
-
-const isProd = process.env.NODE_ENV === 'production'
-if (isProd) {
-  app.use(express.static(DIST))
-  app.get(/^(?!\/ws).*/, (_req, res) => {
-    res.sendFile(path.join(DIST, 'index.html'))
-  })
-}
-
 const humans = new Map<string, PlayerState>()
 const bots = new Map<string, PlayerState>()
 const sockets = new Map<string, WebSocket>()
+
+const isProd = process.env.NODE_ENV === 'production'
+
+app.get('/health', (_req, res) => res.json({ ok: true, players: humans.size }))
+
+if (isProd) {
+  app.use(express.static(DIST))
+  app.use((_req, res) => {
+    res.sendFile(path.join(DIST, 'index.html'))
+  })
+}
 
 function allPlayers(): PlayerState[] {
   return [...humans.values(), ...bots.values()]

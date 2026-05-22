@@ -1,12 +1,14 @@
-# Deploy at https://render.com — New > Blueprint > connect this repo
+# https://render.com/docs/blueprint-spec
 services:
   - type: web
     name: steven-seagul
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm run start
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node dist-server/server/index.js
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: "20"
