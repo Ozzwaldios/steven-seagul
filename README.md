@@ -29,7 +29,9 @@ Open http://localhost:5174 — solo play spawns practice bots (min 2 per team). 
 
 ## Play online with friends
 
-See **[DEPLOY.md](./DEPLOY.md)** — deploy to Render, then share the lobby link (copy button on the home screen).
+**→ [RENDER_SETUP.md](./RENDER_SETUP.md)** — step-by-step Render deploy (recommended).
+
+Also see [DEPLOY.md](./DEPLOY.md) for Vercel + Render split hosting.
 
 ## Architecture
 
