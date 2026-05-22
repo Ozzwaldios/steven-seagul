@@ -14,8 +14,7 @@ export class GameNetwork {
   constructor(private handlers: NetworkHandlers) {}
 
   connect(name: string) {
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws'
-    const url = `${proto}://${location.host}/ws`
+    const url = gameServerWsUrl()
     this.ws = new WebSocket(url)
 
     this.ws.onopen = () => this.send({ type: 'join', name })
@@ -44,4 +43,14 @@ export class GameNetwork {
   private send(msg: ClientMessage) {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg))
   }
+}
+
+/** Same host in dev / full-stack deploy; external URL when frontend is on Vercel. */
+function gameServerWsUrl(): string {
+  const env = import.meta.env.VITE_GAME_SERVER as string | undefined
+  if (env) {
+    return env.endsWith('/ws') ? env : `${env.replace(/\/$/, '')}/ws`
+  }
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws'
+  return `${proto}://${location.host}/ws`
 }

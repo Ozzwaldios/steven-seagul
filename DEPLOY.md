@@ -1,6 +1,34 @@
 # Deploy Steven Seagul online
 
-The game needs a host that supports **WebSockets** (multiplayer). Recommended: [Render](https://render.com) (free tier).
+Multiplayer needs a **WebSocket server** that stays running. Vercel is great for the website, but **not** for the game server by itself ([Vercel docs](https://vercel.com/kb/guide/do-vercel-serverless-functions-support-websocket-connections)).
+
+## Option A — Vercel + game server (if you already use Vercel)
+
+**1. Game server** (free, ~5 min) on [Render](https://render.com):
+
+- New → **Web Service** → connect this repo  
+- **Build:** `npm install && npm run build`  
+- **Start:** `npm run start`  
+- Copy your Render URL, e.g. `https://steven-seagul-xxxx.onrender.com`
+
+**2. Frontend** on Vercel:
+
+- Import the same repo in [vercel.com](https://vercel.com)  
+- Add environment variable:
+
+  | Name | Value |
+  |------|--------|
+  | `VITE_GAME_SERVER` | `wss://steven-seagul-xxxx.onrender.com` |
+
+  (Use your real Render URL; `https` → `wss` is fine — the app adds `/ws`.)
+
+- Deploy. Share your **Vercel** link with friends.
+
+Everyone opens the Vercel URL; the browser connects to Render for multiplayer.
+
+---
+
+## Option B — Everything on Render (simplest, one link)
 
 ## One-click (Render Blueprint)
 

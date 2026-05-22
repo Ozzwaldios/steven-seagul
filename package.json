@@ -8,6 +8,7 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
     "build": "tsc -p server/tsconfig.json && vite build",
+    "build:client": "vite build",
     "start": "NODE_ENV=production node dist-server/server/index.js",
     "start:render": "NODE_ENV=production node dist-server/server/index.js",
     "preview": "vite preview"
