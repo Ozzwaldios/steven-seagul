@@ -1,0 +1,237 @@
+:root {
+  --sky-top: #87ceeb;
+  --sky-bottom: #b8e6ff;
+  --sand: #f4d03f;
+  --sand-dark: #e8b923;
+  --ink: #1a1a2e;
+  --panel: rgba(255, 255, 255, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: linear-gradient(180deg, #74c0fc 0%, #a5d8ff 38%, #ffe066 38%, #e8b923 100%);
+  color: var(--ink);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.8rem, 10vw, 4.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+.subtitle {
+  max-width: 28rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.share-box {
+  width: min(100%, 28rem);
+  text-align: left;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.share-box label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.share-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.share-row input {
+  flex: 1;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  background: #fff;
+  font-size: 0.8rem;
+}
+
+.share-row button {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: 600 0.9rem/1 'Outfit', sans-serif;
+  background: #ffe066;
+  cursor: pointer;
+}
+
+.join-form {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 22rem);
+}
+
+.join-form input {
+  flex: 1;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  background: #fff;
+}
+
+.join-form button,
+.role-badge {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  font: 600 1rem/1 'Outfit', sans-serif;
+  background: #fff;
+  cursor: pointer;
+}
+
+.role-badge.steven {
+  background: #ffe066;
+}
+
+.role-badge.seagul {
+  background: #dee2e6;
+}
+
+.game-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  pointer-events: none;
+  gap: 0.5rem;
+}
+
+.hud-panel {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  padding: 0.5rem 0.85rem;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.hud-panel strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.scoreboard {
+  text-align: center;
+}
+
+.hint {
+  position: absolute;
+  bottom: 7.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-family: 'Bangers', cursive;
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.25s;
+}
+
+.flash.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.joystick-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.25rem;
+}
+
+.joystick-base {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: 3px solid rgba(26, 26, 46, 0.35);
+  position: relative;
+}
+
+.joystick-knob {
+  position: absolute;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: -1.7rem 0 0 -1.7rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+  left: 50%;
+  top: 50%;
+}

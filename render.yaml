@@ -1,0 +1,12 @@
+# Deploy at https://render.com — New > Blueprint > connect this repo
+services:
+  - type: web
+    name: steven-seagul
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
